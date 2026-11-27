@@ -12,7 +12,7 @@ HDWebmobile Return & Refund Requests adds a "Request a Return or Refund" option 
 
 ## Why this plugin exists
 
-The "Return Refund and Exchange" family of competing WooCommerce plugins has had two serious, separately-disclosed vulnerabilities: CVE-2024-13692, an Insecure Direct Object Reference that let an unauthenticated attacker overwrite another customer's refund request message, overwrite their linked refund image, and read their private order messages, because several endpoints trusted a user-controlled key with no ownership check at all; and CVE-2025-6222, an unauthenticated file-upload endpoint that allowed full remote code execution. This plugin closes both by construction:
+Return/refund plugins face two serious risks: an Insecure Direct Object Reference, where endpoints trust a user-controlled key with no ownership check, letting an attacker overwrite another customer's refund request or read their private order messages; and an unauthenticated file-upload endpoint allowing remote code execution. This plugin closes both by construction:
 
 * Every return request is looked up and scoped by the real, currently-authenticated customer's own id at the database query itself -- never by trusting a request id or key alone to imply ownership.
 * A request's owner is set exactly once, at creation, derived directly from the real WooCommerce order object's own customer id.

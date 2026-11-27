@@ -7,13 +7,11 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Closes two real, currently-disclosed vulnerability classes found across the "Return Refund
- * and Exchange" family of competing WooCommerce plugins:
+ * Closes two common vulnerability classes in return/refund request handling:
  *
- *  - CVE-2024-13692 (IDOR): several endpoints trusted a user-controlled key with no ownership
- *    validation, letting an unauthenticated attacker overwrite another customer's refund
- *    request message, overwrite their linked refund image, and read their order messages.
- *  - CVE-2025-6222: an unauthenticated file-upload endpoint allowed remote code execution.
+ *  - IDOR: endpoints that trust a user-controlled key with no ownership validation, letting
+ *    an attacker overwrite another customer's refund request or read their order messages.
+ *  - An unauthenticated file-upload endpoint leading to remote code execution.
  *
  * This class closes both by construction, not mitigation:
  *
@@ -26,7 +24,7 @@ if (!defined('ABSPATH')) {
  *     reassigned) against a WordPress user id the request itself supplied.
  *  2. There is no file upload anywhere in this plugin -- no upload field, no upload handler, no
  *     attachment-creation code path at all. A customer's return reason is a fixed dropdown plus
- *     a plain text note; there is simply no attack surface for CVE-2025-6222's vulnerability
+ *     a plain text note; there is simply no attack surface for the file-upload vulnerability
  *     class to exist in, matching the same "eliminate the risky feature entirely" approach this
  *     suite already used for License Key Delivery's bulk-import (never a file upload, either).
  *
@@ -135,8 +133,8 @@ class HDRR_Repository
     }
 
     /**
-     * A single request, but ONLY if it belongs to the given customer -- this is the actual
-     * fix for CVE-2024-13692's IDOR: a request id alone (guessable, sequential) is never
+     * A single request, but ONLY if it belongs to the given customer -- this is the IDOR
+     * guard: a request id alone (guessable, sequential) is never
      * sufficient to read or act on a row. Returns null for a request that exists but belongs
      * to someone else, indistinguishable from a request that doesn't exist at all.
      */

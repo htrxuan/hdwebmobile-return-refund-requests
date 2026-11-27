@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
  * Everything a customer can do: request a return on their OWN completed order, and view their
  * OWN requests. Every ownership check here re-derives the truth from the real WC_Order object
  * (never from a client-supplied customer id) -- see class-hdrr-repository.php's docblock for
- * the CVE-2024-13692 IDOR class this closes.
+ * the IDOR class this closes.
  */
 final class HDRR_MyAccount
 {
